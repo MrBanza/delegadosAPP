@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Dados Coletados</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Contribuições da Comunidade</h1>
+        <p><a href="/">Adicionar Nova Contribuição</a></p>
+        <p>Clique em um item para visualizar detalhes e categorizar em SWOT e GUT.</p>
+
+        <% if (entradas && entradas.length > 0) { %>
+            <ul>
+                <% entradas.forEach(function(entrada) { %>
+                    <li class="entrada-item <%= entrada.swot_categoria.toLowerCase().replace(' ', '-') %>">
+                        <a href="/detalhe/<%= entrada.id %>">
+                            <strong>Pergunta: <%= entrada.titulo %></strong>
+                            <br>Resposta (trecho): <%= entrada.descricao.substring(0, 100) %>...
+                            <br>Setor: <%= getSetorNome(entrada.setor) %>
+                            <br>Data de Inserção: <%= new Date(entrada.data_insercao).toLocaleString('pt-BR') %>
+                            <br>Status SWOT: <span><%= entrada.swot_categoria %></span>
+                            <br>Pontuação GUT: <span><%= entrada.gut_pontuacao %></span>
+                        </a>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>Nenhuma informação ainda. Adicione a primeira!</p>
+        <% } %>
+    </div>
+</body>
+</html>

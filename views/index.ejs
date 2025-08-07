@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coleta de Dados Paroquiais</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar Observação ou Sugestão</h1>
+        <p>Selecione uma pergunta e descreva sua observação ou sugestão para a comunidade paroquial.</p>
+        <form action="/adicionar" method="POST">
+            <label for="pergunta_selecionada">Selecione a Pergunta:</label>
+            <select id="pergunta_selecionada" name="pergunta_selecionada" required>
+                <option value="">-- Escolha uma pergunta --</option>
+                <optgroup label="Que Bom !!! (Forças de nossa comunidade)">
+                    <% perguntas.forca.forEach(function(pergunta) { %>
+                        <option value="<%= pergunta %>"><%= pergunta %></option>
+                    <% }); %>
+                </optgroup>
+                <optgroup label="Que pena !!! (Nossas dificuldades)">
+                    <% perguntas.fraqueza.forEach(function(pergunta) { %>
+                        <option value="<%= pergunta %>"><%= pergunta %></option>
+                    <% }); %>
+                </optgroup>
+                <optgroup label="Que tal ??? (Nossas oportunidades)">
+                    <% perguntas.oportunidade.forEach(function(pergunta) { %>
+                        <option value="<%= pergunta %>"><%= pergunta %></option>
+                    <% }); %>
+                </optgroup>
+                <optgroup label="Poxa ! Vamos lá?!! (Nossas ameaças)">
+                    <% perguntas.ameaca.forEach(function(pergunta) { %>
+                        <option value="<%= pergunta %>"><%= pergunta %></option>
+                    <% }); %>
+                </optgroup>
+            </select>
+
+            <h2>Perguntas Fechadas</h2>
+            <% perguntas_fechadas.forEach(function(pergunta_fechada) { %>
+                <div class="pergunta-fechada">
+                    <label><%= pergunta_fechada.pergunta %></label>
+                    <% pergunta_fechada.opcoes.forEach(function(opcao, i) { %>
+                        <input type="radio" id="pergunta_<%= pergunta_fechada.id %>_opcao_<%= i %>" name="pergunta_fechada_<%= pergunta_fechada.id %>" value="<%= opcao %>" required>
+                        <label for="pergunta_<%= pergunta_fechada.id %>_opcao_<%= i %>"><%= opcao %></label>
+                    <% }); %>
+                </div>
+            <% }); %>
+
+            <label for="descricao">Sua Resposta / Descrição Detalhada:</label>
+            <textarea id="descricao" name="descricao" rows="10" required placeholder="Descreva sua observação ou sugestão aqui..."></textarea>
+
+            <label for="setor">Selecione o Setor:</label>
+            <select id="setor" name="setor" required>
+                <option value="">-- Selecione o Setor --</option>
+                <% for (let id in setores_opcoes) { %>
+                    <option value="<%= id %>"><%= setores_opcoes[id] %></option>
+                <% } %>
+            </select>
+
+            <button type="submit">Enviar Contribuição</button>
+        </form>
+        <p><a href="/lista">Ver Lista de Contribuições para Análise</a></p>
+    </div>
+</body>
+</html>

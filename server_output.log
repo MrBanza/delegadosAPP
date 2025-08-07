@@ -1,0 +1,22 @@
+Script started on 2025-08-01 07:26:33-04:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="80" LINES="24"]
+/home/ubuntu/delegadosAPP/delegadosAPP/node_modules/bindings/bindings.js:121
+        throw e;
+        ^
+
+Error: /home/ubuntu/delegadosAPP/delegadosAPP/node_modules/sqlite3/build/Release/node_sqlite3.node: invalid ELF header
+[90m    at Object..node (node:internal/modules/cjs/loader:1725:18)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1313:32)[39m
+[90m    at Function._load (node:internal/modules/cjs/loader:1123:12)[39m
+[90m    at TracingChannel.traceSync (node:diagnostics_channel:322:14)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1335:12)[39m
+[90m    at require (node:internal/modules/helpers:136:16)[39m
+    at bindings [90m(/home/ubuntu/delegadosAPP/delegadosAPP/[39mnode_modules/[4mbindings[24m/bindings.js:112:48[90m)[39m
+    at Object.<anonymous> [90m(/home/ubuntu/delegadosAPP/delegadosAPP/[39mnode_modules/[4msqlite3[24m/lib/sqlite3-binding.js:1:37[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1562:14)[39m {
+  code: [32m'ERR_DLOPEN_FAILED'[39m
+}
+
+Node.js v22.13.0
+
+Script done on 2025-08-01 07:26:34-04:00 [COMMAND_EXIT_CODE="1"]

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatísticas das Respostas</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Estatísticas das Respostas Fechadas</h1>
+        <p><a href="/">Voltar para o Formulário</a></p>
+
+        <% if (perguntas_fechadas.length === 0) { %>
+            <p>Nenhuma pergunta fechada configurada para exibir estatísticas.</p>
+        <% } else { %>
+            <% perguntas_fechadas.forEach(function(pergunta_fechada) { %>
+                <div class="chart-container">
+                    <h2><%= pergunta_fechada.pergunta %></h2>
+                    <% if (estatisticas[pergunta_fechada.id] && estatisticas[pergunta_fechada.id].error) { %>
+                        <p><%= estatisticas[pergunta_fechada.id].error %></p>
+                    <% } else if (estatisticas[pergunta_fechada.id] && estatisticas[pergunta_fechada.id].length > 0) { %>
+                        <canvas id="chart_<%= pergunta_fechada.id %>"></canvas>
+                        <script>
+                            const ctx<%= pergunta_fechada.id %> = document.getElementById("chart_<%= pergunta_fechada.id %>").getContext("2d");
+                            new Chart(ctx<%= pergunta_fechada.id %>, {
+                                type: "bar",
+                                data: {
+                                    labels: [<% estatisticas[pergunta_fechada.id].forEach(function(d, i) { %>"<%= d.resposta %>"<%= i < estatisticas[pergunta_fechada.id].length - 1 ? "," : "" %><% }); %>],
+                                    datasets: [{
+                                        label: "Número de Respostas",
+                                        data: [<% estatisticas[pergunta_fechada.id].forEach(function(d, i) { %><%= d.count %><%= i < estatisticas[pergunta_fechada.id].length - 1 ? "," : "" %><% }); %>],
+                                        backgroundColor: "rgba(75, 192, 192, 0.6)",
+                                        borderColor: "rgba(75, 192, 192, 1)",
+                                        borderWidth: 1
+                                    }]
+                                },
+                                options: {
+                                    scales: {
+                                        y: {
+                                            beginAtZero: true,
+                                            ticks: {
+                                                precision: 0
+                                            }
+                                        }
+                                    }
+                                }
+                            });
+                        </script>
+                    <% } else { %>
+                        <p>Nenhum dado disponível para esta pergunta ainda.</p>
+                    <% } %>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+</body>
+</html>
+

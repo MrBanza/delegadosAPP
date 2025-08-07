@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes e Categorização SWOT/GUT</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Detalhes e Categorização</h1>
+        <% if (entrada) { %>
+            <h2>Pergunta Selecionada: "<%= entrada.titulo %>"</h2>
+            <p><strong>Resposta Detalhada:</strong></p>
+            <p class="description-text"><%= entrada.descricao %></p>
+            <p><strong>Setor:</strong> <%= getSetorNome(entrada.setor) %></p>
+            <p><strong>Data de Inserção:</strong> <%= new Date(entrada.data_insercao).toLocaleString('pt-BR') %></p>
+            
+            <h3>Categorização Atual:</h3>
+            <p><strong>SWOT:</strong> <span class="current-swot-status <%= entrada.swot_categoria.toLowerCase().replace(' ', '-') %>"><%= entrada.swot_categoria %></span></p>
+            <p><strong>GUT (Gravidade x Urgência x Tendência):</strong> <%= entrada.gut_gravidade %> x <%= entrada.gut_urgencia %> x <%= entrada.gut_tendencia %> = **<%= entrada.gut_pontuacao %>**</p>
+
+            <h3>Atualizar Categorização:</h3>
+            <form action="/atualizar-swot-gut/<%= entrada.id %>" method="POST">
+                <label for="swot_categoria">Categoria SWOT:</label>
+                <select id="swot_categoria" name="swot_categoria" required>
+                    <option value="">Selecione...</option>
+                    <option value="Forca" <%= entrada.swot_categoria === 'Forca' ? 'selected' : '' %>>Força (Interna, Positiva)</option>
+                    <option value="Fraqueza" <%= entrada.swot_categoria === 'Fraqueza' ? 'selected' : '' %>>Fraqueza (Interna, Negativa)</option>
+                    <option value="Oportunidade" <%= entrada.swot_categoria === 'Oportunidade' ? 'selected' : '' %>>Oportunidade (Externa, Positiva)</option>
+                    <option value="Ameaca" <%= entrada.swot_categoria === 'Ameaca' ? 'selected' : '' %>>Ameaça (Externa, Negativa)</option>
+                </select>
+
+                <label for="gut_gravidade">GUT - Gravidade (1-5):</label>
+                <input type="number" id="gut_gravidade" name="gut_gravidade" min="1" max="5" value="<%= entrada.gut_gravidade %>" required>
+
+                <label for="gut_urgencia">GUT - Urgência (1-5):</label>
+                <input type="number" id="gut_urgencia" name="gut_urgencia" min="1" max="5" value="<%= entrada.gut_urgencia %>" required>
+
+                <label for="gut_tendencia">GUT - Tendência (1-5):</label>
+                <input type="number" id="gut_tendencia" name="gut_tendencia" min="1" max="5" value="<%= entrada.gut_tendencia %>" required>
+                
+                <button type="submit">Atualizar Dados</button>
+            </form>
+            <p><a href="/lista">Voltar para a Lista</a></p>
+        <% } else { %>
+            <p>Informação não encontrada.</p>
+            <p><a href="/lista">Voltar para a Lista</a></p>
+        <% } %>
+    </div>
+</body>
+</html>
